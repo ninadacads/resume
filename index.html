@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Web Developer & Media Production Specialist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin: 0 auto 1rem;
+            display: block;
+            object-fit: cover;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            transition: background 0.3s;
+        }
+        
+        .contact-info a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        nav {
+            background: #333;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: #667eea;
+        }
+        
+        main {
+            background: white;
+            margin: 2rem 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        section {
+            padding: 3rem 2rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        section:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        h3 {
+            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary {
+            font-size: 1.1rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .skill-category {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .skill-category h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-list li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .skill-list li::before {
+            content: "▶";
+            color: #667eea;
+            position: absolute;
+            left: 0;
+        }
+        
+        .experience-item {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border-left: 3px solid #667eea;
+            background: #f8f9fa;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .job-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .company {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .date {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .achievements {
+            list-style: none;
+        }
+        
+        .achievements li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .achievements li::before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .project-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .tech-stack {
+            color: #667eea;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        
+        .project-links {
+            margin-top: 1rem;
+        }
+        
+        .project-links a {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            margin-right: 0.5rem;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        
+        .project-links a:hover {
+            background: #5a6fd8;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #5a6fd8;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .social-links {
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #667eea;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            section {
+                padding: 2rem 1rem;
+            }
+            
+            .skills-grid, .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <img src="https://via.placeholder.com/150x150/667eea/white?text=Photo" alt="Your Name" class="profile-img">
+            <h1>Your Full Name</h1>
+            <div class="subtitle">Web Developer & Media Production Specialist</div>
+            <div class="contact-info">
+                <a href="mailto:your.email@example.com">📧 Email</a>
+                <a href="tel:+1234567890">📞 Phone</a>
+                <a href="https://linkedin.com/in/yourprofile" target="_blank">💼 LinkedIn</a>
+                <a href="https://github.com/yourusername" target="_blank">💻 GitHub</a>
+                <a href="https://yourportfolio.com" target="_blank">🌐 Portfolio</a>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main>
+            <section id="about">
+                <h2>About Me</h2>
+                <div class="summary">
+                    <p>Dynamic Web Developer and Media Production Specialist with expertise in full-stack development and broadcast media operations. Proven track record of delivering high-quality web applications using HTML5, CSS3, JavaScript, and modern frameworks.</p>
+                    
+                    <p>Experienced in WordPress development, e-commerce solutions, and responsive design. Complementary background in media production, event broadcasting, and digital PR campaigns. Strong problem-solving abilities with a passion for creating user-centric digital experiences.</p>
+                </div>
+            </section>
+
+            <section id="skills">
+                <h2>Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Frontend Development</h4>
+                        <ul class="skill-list">
+                            <li>HTML5, CSS3, JavaScript (ES6+)</li>
+                            <li>React.js, Bootstrap, Responsive Design</li>
+                            <li>SASS/SCSS, CSS Grid, Flexbox</li>
+                            <li>jQuery, AJAX, API Integration</li>
+                            <li>UI/UX Design Principles</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Backend & Databases</h4>
+                        <ul class="skill-list">
+                            <li>PHP, Node.js, Python</li>
+                            <li>MySQL, MongoDB, PostgreSQL</li>
+                            <li>RESTful API Development</li>
+                            <li>Server Configuration</li>
+                            <li>Version Control (Git, GitHub)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Content Management</h4>
+                        <ul class="skill-list">
+                            <li>WordPress (Custom Themes & Plugins)</li>
+                            <li>Shopify E-commerce Solutions</li>
+                            <li>WooCommerce, Drupal</li>
+                            <li>Elementor, WPBakery</li>
+                            <li>Custom CMS Development</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Media Production</h4>
+                        <ul class="skill-list">
+                            <li>Live Event Broadcasting</li>
+                            <li>Multi-camera Production</li>
+                            <li>Audio/Video Editing</li>
+                            <li>Streaming Platforms</li>
+                            <li>PR and Content Creation</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="experience">
+                <h2>Professional Experience</h2>
+                
+                <div class="experience-item">
+                    <div class="job-title">Senior Web Developer & Media Specialist</div>
+                    <div class="company">The Broadcast Media (TBM)</div>
+                    <div class="date">Mumbai, Maharashtra | [Start Date] - Present</div>
+                    <ul class="achievements">
+                        <li>Developed and maintained responsive websites for 50+ clients across various industries</li>
+                        <li>Implemented e-commerce solutions resulting in 40% increase in online sales</li>
+                        <li>Created custom WordPress themes and plugins, reducing development time by 35%</li>
+                        <li>Managed live streaming events and broadcast production for corporate clients</li>
+                        <li>Coordinated PR campaigns reaching over 47,000 media channels</li>
+                        <li>Led technical team in implementing new technologies and best practices</li>
+                    </ul>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="job-title">Freelance Web Developer</div>
+                    <div class="company">Self-Employed</div>
+                    <div class="date">Remote | [Start Date] - [End Date]</div>
+                    <ul class="achievements">
+                        <li>Built e-commerce website for fashion retailer increasing conversion rate by 28%</li>
+                        <li>Developed corporate website for tech startup improving user engagement by 45%</li>
+                        <li>Created WordPress multisite for educational institution managing 10+ departments</li>
+                        <li>Built event management platform streamlining registration for 5,000+ attendees</li>
+                        <li>Delivered real estate portal facilitating $2M+ in sales</li>
+                    </ul>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="job-title">Web Developer & Content Creator</div>
+                    <div class="company">[Previous Company]</div>
+                    <div class="date">[Location] | [Start Date] - [End Date]</div>
+                    <ul class="achievements">
+                        <li>Redesigned company website resulting in 200% increase in organic traffic</li>
+                        <li>Implemented SEO best practices improving search rankings by 300%</li>
+                        <li>Reduced website maintenance costs by 40% through efficient coding</li>
+                        <li>Created video tutorials viewed by 10,000+ users</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="portfolio">
+                <h2>Featured Projects</h2>
+                <div class="portfolio-grid">
+                    <div class="project-card">
+                        <div class="project-image">E-commerce Platform</div>
+                        <div class="project-content">
+                            <h3 class="project-title">Advanced E-commerce Platform</h3>
+                            <div class="tech-stack">React, Node.js, MongoDB, Stripe API</div>
+                            <p>Full-stack e-commerce solution with advanced features including inventory management, customer analytics, and payment processing. Processed $500K+ in transactions with 99.9% uptime.</p>
+                            <div class="project-links">
+                                <a href="#" target="_blank">Live Demo</a>
+                                <a href="#" target="_blank">GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image">Streaming Platform</div>
+                        <div class="project-content">
+                            <h3 class="project-title">Real-time Event Streaming Platform</h3>
+                            <div class="tech-stack">WebRTC, Socket.io, Express.js, MySQL</div>
+                            <p>Live streaming platform for events with real-time chat, attendee management, and analytics. Hosted 50+ events with 10,000+ concurrent viewers.</p>
+                            <div class="project-links">
+                                <a href="#" target="_blank">Live Demo</a>
+                                <a href="#" target="_blank">GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image">WordPress Network</div>
+                        <div class="project-content">
+                            <h3 class="project-title">WordPress Multisite Network</h3>
+                            <div class="tech-stack">WordPress, PHP, Custom Plugins, MySQL</div>
+                            <p>Complex multisite installation for educational institution with custom functionality. Manages 15+ department websites and 5,000+ users.</p>
+                            <div class="project-links">
+                                <a href="#" target="_blank">Live Demo</a>
+                                <a href="#" target="_blank">GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image">Production Dashboard</div>
+                        <div class="project-content">
+                            <h3 class="project-title">Media Production Dashboard</h3>
+                            <div class="tech-stack">Vue.js, Laravel, WebSocket, Chart.js</div>
+                            <p>Real-time monitoring dashboard for broadcast operations and equipment status. Reduced equipment downtime by 30% and improved workflow efficiency.</p>
+                            <div class="project-links">
+                                <a href="#" target="_blank">Live Demo</a>
+                                <a href="#" target="_blank">GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact">
+                <h2>Get In Touch</h2>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Your Name. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+                <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+                <a href="https://twitter.com/yourusername" target="_blank">Twitter</a>
+                <a href="mailto:your.email@example.com">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Contact form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animation
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
